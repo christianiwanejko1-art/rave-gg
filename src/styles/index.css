@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
 * {
-    color: white;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Google Sans", sans-serif;
 }
 
 body {
@@ -17,12 +17,12 @@ body {
     text-align: center;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: 1fr 2fr;
     min-height: 100vh;
 }
 
 #dashboardIntro {
-    margin: auto;
+    margin: 124px auto 64px auto;
     grid-row: 1;
     grid-column: 1 / 8;
 }
@@ -31,4 +31,50 @@ body {
     grid-row: 2;
     grid-column: 2 / 7;
     margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+}
+
+#winners {
+    grid-row: 1;
+    grid-column: 1 / 6;
+}
+
+#welcome {
+    grid-row: 2 / 6;
+    grid-column: 1 / 4;
+    overflow-x: hidden;
+}
+
+#welcome img {
+    margin-top: 32px;
+}
+
+#viewBattles {
+    grid-row: 2 / 4;
+    grid-column: 4 / 6;
+}
+
+#exclusive {
+    grid-row: 4 / 6;
+    grid-column: 4 / 6;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+p {
+    font-weight: lighter;
+    font-size: 16px;
+}
+
+#dashboardItems > *  {
+    text-align: left;
+    padding: 32px;
+}
+
+#dashboardItems h2,p {
+    padding: 16px 8px;
 }
