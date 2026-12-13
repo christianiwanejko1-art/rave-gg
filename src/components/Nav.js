@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import styled from "styled-components";
+import Icon from "./Icon";
 
 function Nav( { isExpanded, setIsExpanded } ) {
 
@@ -7,14 +8,17 @@ function Nav( { isExpanded, setIsExpanded } ) {
         { name: "Home", path: "/"},
         { name: "Casino", path: "https://skinrave.gg/"},
         { name: "Featured", path: "/battles"},
-        { name: "Top Cases", path: "/cases"},
-        { name: "Battle Stats", path: "/battlestats"},
-        { name: "Roulette Stats", path: "/"}
+        { name: "Cases", path: "/cases"},
+        { name: "Battles", path: "/battlestats"},
+        { name: "Roulette", path: "/"}
     ]
+
+
 
     const StyledNav = styled.div`
         grid-column: 1;
-        border-right: 2px solid #444648a9;
+        border-right: 2px solid black;
+        background-color: rgb(12, 13, 15);
         position: fixed;
         top: 0;
         height: 100%;
@@ -33,27 +37,38 @@ function Nav( { isExpanded, setIsExpanded } ) {
         border: none;
     `
 
+    const StyledUl = styled.ul`
+        text-align: ${({ isExpanded }) => 
+            isExpanded ? "left" : "center"
+        }
+
+    `
+
+    const StyledLi = styled.li`
+        padding: 16px 32px;
+    `
+
     return (
         <StyledNav isExpanded={isExpanded}>
             <StyledNavBtn onClick={()=> {
                 setIsExpanded(!isExpanded);
-            }}><StyledNavImg src="./assets/menu.png" /></StyledNavBtn>
-            <ul>
+            }}><Icon ids="NavIcon" name="NavIcon"></Icon></StyledNavBtn>
+            <StyledUl isExpanded={ isExpanded }>
             {navLinks.map((link) => (
-        <li key={link.name}>
+        <StyledLi key={link.name}>
             {link.path.startsWith("https://") ? (
                 <a href={link.path} target="_blank" rel="noopener noreferrer">
-                    {link.name}
+                    <Icon name={ link.name } /> {isExpanded ? link.name : false}
                 </a>
             ) : (
                 <NavLink to={link.path}>
-                    {link.name}
+                    <Icon name={ link.name } /> {isExpanded ? link.name : false}
                 </NavLink>
             )}
-        </li>
+        </StyledLi>
         
     ))}
-    </ul>   </StyledNav>
+    </StyledUl>   </StyledNav>
  )
 };
 
