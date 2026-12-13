@@ -16,7 +16,7 @@ body {
 #Dashboard {
     text-align: center;
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(10, 1fr);
     grid-template-rows: 1fr 2fr;
     min-height: 100vh;
 }
@@ -77,4 +77,34 @@ p {
 
 #dashboardItems h2,p {
     padding: 16px 8px;
+}
+
+#Register {
+    display: inline-flex;
+}
+
+#Register p {
+    margin: auto 0;
+}
+
+
+#Dashboard {
+    grid-column: 2 / 11;
+}
+
+#dashboardIntro {
+    grid-column: 2 / 10;
+}
+
+#dashboardItems {
+    grid-column: 2 / 10;
+}
+
+a {
+    text-decoration: none;
+    color: #727579;
+}
+
+#welcome img {
+    min-width: 100%;
 }
