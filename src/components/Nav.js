@@ -9,7 +9,7 @@ function Nav( { isExpanded, setIsExpanded } ) {
         { name: "Casino", path: "https://skinrave.gg/"},
         { name: "Featured", path: "/battles"},
         { name: "Cases", path: "/cases"},
-        { name: "Battles", path: "/battlestats"},
+        { name: "Battles", path: "/battles"},
         { name: "Roulette", path: "/"}
     ]
 

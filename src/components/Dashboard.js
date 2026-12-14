@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import "../styles/index.css";
-
+import { useLocation } from "react-router-dom";
+import LatestBattles from "./LatestBattles";
 
 const StyledH1 = styled.h1`
     font-family: "Google Sans", sans-serif;
@@ -26,6 +27,10 @@ const StyledLink = styled.a`
     display: inline-block;
     text-decoration: none;
     margin: auto;
+`
+
+const StyledDashboard = styled.div`
+    grid-column: 3 / 10;
 `
 
 function PlatformIcons() {
@@ -134,13 +139,15 @@ function DashboardItems() {
 
 
 function Dashboard() {
-    
-    return (
-        <div id="Dashboard">
-            <DashboardIntro />
-            <DashboardItems />
-        </div>
-    )
+    const location = useLocation();
+    return location.pathname === "/battles" ? (
+    <StyledDashboard>
+        <LatestBattles />
+    </StyledDashboard>) : (
+    <StyledDashboard>
+        <DashboardIntro />
+        <DashboardItems />
+    </StyledDashboard>)
 };
 
 export default Dashboard;

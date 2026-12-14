@@ -10,7 +10,7 @@ import styled from 'styled-components';
 
 const StyledMain = styled.div`
   display: grid;
-  grid-template-columns: ${({isExpanded}) => isExpanded ? "240px repeat(9, 1fr)" : "fit-content(100%) repeat(9, 1fr)"}
+  grid-template-columns: ${({isExpanded}) => isExpanded ? "240px repeat(9, 1fr)" : "auto repeat(9, 1fr)"}
 `
 
 function App() {
