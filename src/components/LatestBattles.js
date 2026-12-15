@@ -1,7 +1,26 @@
 import styled from "styled-components";
 import Icon from "./Icon";
+import supabase from "../supabaseClient";
+import { useState, useEffect } from "react";
+
+async function fetchBattles() {
+            try {
+                const response = await fetch(
+                    "http://34.73.146.167:3001/battles"
+                );
+
+                const data = await response.json();
+                console.log(data);
+            } catch (error) {
+                console.error("Error fetching battles:", error);
+            }
+        }
+
+const data = await fetchBattles();
+console.log(data);
 
 function Battle({ id, configuration, mode, cases, amount, won }) {
+    
     const color = Math.floor(Math.random()*16777215).toString(16);
 
     const StyledDiv = styled.div`
@@ -100,6 +119,17 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
         )
     }
 
+    function CaseImages() {
+        function CaseImg({ CaseImg }) {
+            <img src={ CaseImg } alt=""/>
+    }
+
+        return (
+            <StyledImgContainer>
+                
+            </StyledImgContainer>
+        )
+    }
 
     return (    
         <>  
@@ -110,10 +140,8 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
                         <StyledBattleH2>{ configuration }</StyledBattleH2>
                         <StyledBattleH2 jp="yellow" >{ mode }</StyledBattleH2>
                     </StyledBattleH2S>
-                    <StyledImgContainer>
-                        hello world
-                    </StyledImgContainer>
-                    <Totals><StyledBattleH2>Hello world</StyledBattleH2></Totals>
+                    <CaseImages></CaseImages>
+                    <Totals><StyledBattleH2></StyledBattleH2></Totals>
                 </StyledDiv>
             </div>
         </>
@@ -130,6 +158,7 @@ function LatestBattles() {
         align-items: center;
         margin: 32px 0;
     `
+
     return (
         <>
             <Latest id="LatestBattles">
@@ -140,7 +169,6 @@ function LatestBattles() {
                 <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
                 <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
                 <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
-
             </Latest>
         </>
     )
