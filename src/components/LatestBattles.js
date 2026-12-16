@@ -2,25 +2,15 @@ import styled from "styled-components";
 import Icon from "./Icon";
 import supabase from "../supabaseClient";
 import { useState, useEffect } from "react";
+import FetchBattlesData from "./fetchBattles";
 
-async function fetchBattles() {
-            try {
-                const response = await fetch(
-                    "http://34.73.146.167:3001/battles"
-                );
 
-                const data = await response.json();
-                console.log(data);
-            } catch (error) {
-                console.error("Error fetching battles:", error);
-            }
-        }
 
-const data = await fetchBattles();
-console.log(data);
 
-function Battle({ id, configuration, mode, cases, amount, won }) {
+function Battle({ id, configuration, mode, cases, amount, won, link }) {
     
+    const newLink = "https://skinrave.gg/en/cs2/case-battles/" + link;
+
     const color = Math.floor(Math.random()*16777215).toString(16);
 
     const StyledDiv = styled.div`
@@ -78,7 +68,7 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
 
         return (
             <StyledTotals>
-                <StyledBattleH2 padding={ "higher" } name="view">View Battle</StyledBattleH2>
+                <a target="_blank" href={ newLink }><StyledBattleH2 padding={ "higher" } name="view">View Battle</StyledBattleH2></a>
                 <StyledH2>Winner(s) won: { won }T</StyledH2>
             </StyledTotals>
         )
@@ -119,17 +109,7 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
         )
     }
 
-    function CaseImages() {
-        function CaseImg({ CaseImg }) {
-            <img src={ CaseImg } alt=""/>
-    }
-
-        return (
-            <StyledImgContainer>
-                
-            </StyledImgContainer>
-        )
-    }
+    
 
     return (    
         <>  
@@ -140,7 +120,6 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
                         <StyledBattleH2>{ configuration }</StyledBattleH2>
                         <StyledBattleH2 jp="yellow" >{ mode }</StyledBattleH2>
                     </StyledBattleH2S>
-                    <CaseImages></CaseImages>
                     <Totals><StyledBattleH2></StyledBattleH2></Totals>
                 </StyledDiv>
             </div>
@@ -148,8 +127,32 @@ function Battle({ id, configuration, mode, cases, amount, won }) {
     )
 }
 
-function LatestBattles() {
-    const Latest = styled.div`
+// function BattlesDataHandle() {
+    
+//     const [battles, setBattles] = useState([]);
+
+//     useEffect(()=> {
+//         async function getData() {
+//             const data = await FetchBattlesData();
+//             setBattles(data);
+//         }
+
+//     }, []);
+
+//         // getData().then(data => {
+//         //     console.log(data);
+//         //     data.forEach((battle) => {
+//         //         <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ "260" }/>
+//         //     })
+//         // })
+
+// }
+
+// function LatestBattles() {
+
+
+    function BattlesDataHandle() {
+        const Latest = styled.div`
         grid-column: 2 / 11;
     `
     const BattlesLogo = styled.div`
@@ -158,6 +161,36 @@ function LatestBattles() {
         align-items: center;
         margin: 32px 0;
     `
+    const [battles, setBattles] = useState([]);
+    
+    useEffect(()=> {
+        async function getData() {
+            const data = await FetchBattlesData();
+            setBattles(data);
+        }
+
+        getData()
+
+    }, []);
+
+        // getData().then(data => {
+        //     console.log(data);
+        //     data.forEach((battle) => {
+        //         <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ "260" }/>
+        //     })
+        // })
+    
+    function CalculateEarnings(battle) {
+        const teams = battle.raw_data.teams;
+        console.log(teams)
+        let winner = 0;
+        teams.forEach((team) => {
+            if (team.winner) {
+                winner = team.earnings / team.joined;
+            }
+        })
+        return winner.toFixed(2);
+    }
 
     return (
         <>
@@ -166,12 +199,12 @@ function LatestBattles() {
                     <Icon name="Battles" />
                     <h1>Latest Battles</h1>
                 </BattlesLogo>
-                <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
-                <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
-                <Battle id="13005944" configuration="2v2v2" mode="Jackpot" cases="" amount="164.79" won="200.00"/>
+                {battles.map((battle) => (
+                    <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ CalculateEarnings(battle)} link={ battle.battle_id } />           
+                ))}
             </Latest>
         </>
     )
 }
 
-export default LatestBattles;
+export default BattlesDataHandle;
