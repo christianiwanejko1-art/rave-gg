@@ -1,11 +1,8 @@
 import styled from "styled-components";
 import Icon from "./Icon";
 import supabase from "../supabaseClient";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import FetchBattlesData from "./fetchBattles";
-
-
-
 
 function Battle({ id, configuration, mode, cases, amount, won, link }) {
     
@@ -17,14 +14,13 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
         border-radius: 4px;
         background: #0E0F13;
         background: linear-gradient(160deg,#${color}, rgba(12, 13, 15, 1) 28%, rgba(12, 13, 15, 1) 100%);
-        width: 100%;
         display: grid;
-        grid-template-columns: 1.25fr auto max-content 1fr
+        grid-template-columns: 2fr 2fr 1fr 1fr;
+        margin: 16px 0;
     `
 
     const StyledBattleH2 = styled.h2`
         color: white;
-        width: fit-content;
         background-color: ${({ jp, name }) => name === "view" ? "#727579" :
             jp === "yellow" ? "#dbd51dab" : `#${color}80`
         };
@@ -38,17 +34,10 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
 
     const StyledBattleH2S = styled.div`
         padding: 12px 36px;
-        width: fit-content;
-        grid-column: 1;
+        display: inline-flex;
+        margin: auto;
     `
 
-    const StyledImgContainer = styled.div`
-        background-color: black;
-        display: grid;
-        grid-auto-columns: max-content;
-        grid-column: 2;
-        margin: 12px
-    `
 
     const StyledH2 = styled.h2`
             font-size: 16px;
@@ -57,9 +46,9 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
     `
     const StyledTotals = styled.div`
         color: #727579;
-        grid-column: 4;
         text-align: center;
         margin: auto;
+        padding: 16px 32px;
         ;
 
     `
@@ -79,11 +68,10 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
         const StyledH2Container = styled.div`
             color: #727579;
             background-color: #16171B;
-            margin: 8px;
             text-align: center;
             margin: auto 0;
             padding: 16px 8px;
-            margin: 8px;
+            margin: 16px;
             border-radius: 8px;
         `
 
@@ -109,7 +97,83 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
         )
     }
 
-    
+
+
+    function Images() {
+
+    const StyledImgContainer = styled.div`
+        background-color: black;
+        margin: 16px;
+        display: inline-flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        cursor: grab;
+        user-select: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    `;
+
+    const StyledImg = styled.img`
+        max-height: 100px;
+        width: auto;
+        flex-shrink: 0;
+    `;
+
+        const caseImgUrls = []
+        const sortedCases = cases.rounds.sort((a, b) => a.index - b.index);
+        console.log(cases, sortedCases)
+        
+        cases.rounds.forEach((round) => {
+            cases.cases.forEach((obj)=> {
+                if (round.caseId === obj.case.id && round.caseId !== 1288 && round.caseId !== 1388) {
+                    caseImgUrls.push(obj.case.image.url);
+                }
+            })
+        });
+        console.log(caseImgUrls);
+        const imgContainerRef = useRef(null);
+const isDown = useRef(false);
+const startX = useRef(0);
+const scrollLeft = useRef(0);
+
+const handleMouseDown = (e) => {
+    isDown.current = true;
+    startX.current = e.clientX;
+    scrollLeft.current = imgContainerRef.current.scrollLeft;
+};
+
+const handleMouseMove = (e) => {
+    if (!isDown.current) return;
+
+    e.preventDefault();
+
+    const distance = e.clientX - startX.current;
+
+    imgContainerRef.current.scrollLeft = scrollLeft.current - distance;
+};
+
+const handleMouseUp = () => {
+    isDown.current = false;
+};
+
+        return (
+            <StyledImgContainer
+            ref={imgContainerRef}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            >
+                {caseImgUrls.map((imgUrl) => (
+                    <StyledImg src={ imgUrl } draggable={false}/>
+                ))
+                }
+            </StyledImgContainer>
+        )
+    }
 
     return (    
         <>  
@@ -120,35 +184,15 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
                         <StyledBattleH2>{ configuration }</StyledBattleH2>
                         <StyledBattleH2 jp="yellow" >{ mode }</StyledBattleH2>
                     </StyledBattleH2S>
+                    <Images>
+
+                    </Images>
                     <Totals><StyledBattleH2></StyledBattleH2></Totals>
                 </StyledDiv>
             </div>
         </>
     )
 }
-
-// function BattlesDataHandle() {
-    
-//     const [battles, setBattles] = useState([]);
-
-//     useEffect(()=> {
-//         async function getData() {
-//             const data = await FetchBattlesData();
-//             setBattles(data);
-//         }
-
-//     }, []);
-
-//         // getData().then(data => {
-//         //     console.log(data);
-//         //     data.forEach((battle) => {
-//         //         <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ "260" }/>
-//         //     })
-//         // })
-
-// }
-
-// function LatestBattles() {
 
 
     function BattlesDataHandle() {
@@ -167,22 +211,16 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
         async function getData() {
             const data = await FetchBattlesData();
             setBattles(data);
+            console.log(data);
         }
 
         getData()
 
     }, []);
 
-        // getData().then(data => {
-        //     console.log(data);
-        //     data.forEach((battle) => {
-        //         <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ "260" }/>
-        //     })
-        // })
-    
+
     function CalculateEarnings(battle) {
         const teams = battle.raw_data.teams;
-        console.log(teams)
         let winner = 0;
         teams.forEach((team) => {
             if (team.winner) {
@@ -200,7 +238,7 @@ function Battle({ id, configuration, mode, cases, amount, won, link }) {
                     <h1>Latest Battles</h1>
                 </BattlesLogo>
                 {battles.map((battle) => (
-                    <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases="" amount={ battle.raw_data.price.amount } won={ CalculateEarnings(battle)} link={ battle.battle_id } />           
+                    <Battle id={ battle.battle_id } configuration={ battle.raw_data.configuration } mode={ battle.raw_data.mode } cases={ battle.raw_data } amount={ battle.raw_data.price.amount } won={ CalculateEarnings(battle)} link={ battle.battle_id } />           
                 ))}
             </Latest>
         </>
